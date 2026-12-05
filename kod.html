@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#E30A17">
+<title>Manav Etiket kaynak kodu</title>
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F5F6F3,#10140F);--surface:light-dark(#FFFFFF,#192017);--line:light-dark(#DDE2D9,#2C3729);--ink:light-dark(#151A14,#E9EEE6);--muted:light-dark(#5C6758,#A1AD9C);--red:#E30A17}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
+h1{font-size:1.7rem;margin:0;letter-spacing:-.02em}
+p{margin:0}
+a{color:var(--red)}
+.muted{color:var(--muted);font-size:.92rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+summary{cursor:pointer;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+summary span{font-weight:400;color:var(--muted);font-size:.85rem}
+pre{margin:0;padding:12px 14px;overflow:auto;max-height:70vh;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;border-top:1px solid var(--line);white-space:pre}
+.row{display:flex;gap:10px;flex-wrap:wrap;padding:0 14px 12px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--red);color:var(--red);background:var(--surface);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p><a href="./">← Uygulamaya dön</a> · <a href="https://github.com/Dr--Feelgood/manav-etiket">GitHub: Dr--Feelgood/manav-etiket</a></p>
+  <h1>Manav Etiket kaynak kodu</h1>
+  <p>Bu uygulamanın bütün kodu aşağıda. Gizli bir parça yoktur: telefonda çalışan dosyaların aynısıdır. İsteyen indirip bir yazılımcıya inceletebilir.</p>
+  <p class="muted">Lisans: MIT. Kodu serbestçe inceleyebilir, kopyalayabilir ve değiştirebilirsin. Uygulama, ürün bilgilerini sadece telefonun tarayıcı hafızasında (localStorage) tutar ve hiçbir sunucuya göndermez.</p>
+  <div id="files"></div>
+</div>
+<script>
+{
+  const FILES=[['index.html','Uygulamanın kendisi: ekran, sesli giriş, etiket çizimi, yazdırma'],['sw.js','İnternetsiz çalışmayı sağlayan küçük dosya'],['manifest.json','Uygulama adı ve simgesi'],['urunler.json','Meyve ve sebze listesi']];
+  const box=document.getElementById('files');
+  FILES.forEach(([name,desc])=>{
+    const d=document.createElement('details'), s=document.createElement('summary'), t=document.createElement('span'), pre=document.createElement('pre'), row=document.createElement('div'), a=document.createElement('a');
+    s.textContent=name+' '; t.textContent=desc; s.append(t);
+    a.className='btn'; a.href=name; a.download=name; a.textContent=name+' indir'; row.className='row'; row.append(a);
+    pre.textContent='Yükleniyor…';
+    d.append(s,row,pre); box.append(d);
+    d.addEventListener('toggle',()=>{ if (!d.open || pre.dataset.done) return; pre.dataset.done='1';
+      fetch(name,{cache:'no-store'}).then(r=>r.text()).then(x=>{ pre.textContent=x; }).catch(()=>{ pre.textContent='Dosya yüklenemedi. İnternet bağlantısını kontrol et.'; }); });
+  });
+}
+</script>
+</body>
+</html>
